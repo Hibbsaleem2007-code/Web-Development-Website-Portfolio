@@ -1,0 +1,917 @@
+/* ============================================================
+   HIBBA SALEEM PORTFOLIO — MAIN STYLESHEET
+   Theme: Dark Plum / Rose | Girly Aesthetic | Animated
+   Author: Generated for Hibba Saleem
+   ============================================================ */
+
+/* ── 1. GOOGLE FONTS IMPORT ─────────────────────────────────
+   Playfair Display = elegant serif for headings
+   DM Sans         = clean body text
+   Dancing Script  = decorative cursive accent
+   ──────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=Dancing+Script:wght@400;700&display=swap');
+
+/* ── 2. CSS CUSTOM PROPERTIES (DESIGN TOKENS) ───────────────
+   All colours, sizes, and timings in one place
+   ──────────────────────────────────────────────────────────── */
+:root {
+  /* Colour palette — dark plum / dusky rose */
+  --clr-bg:        #0d0810;   /* near-black with purple undertone */
+  --clr-surface:   #160f1e;   /* card/panel background */
+  --clr-border:    #3a1e40;   /* subtle borders */
+  --clr-plum:      #5c1a6b;   /* deep plum accent */
+  --clr-rose:      #c7587e;   /* rose-pink primary accent */
+  --clr-blush:     #f0a3bc;   /* lighter blush for highlights */
+  --clr-lilac:     #c4a0d4;   /* soft lilac for secondary text */
+  --clr-text:      #f0e8f4;   /* near-white body text */
+  --clr-muted:     #7e6a8a;   /* muted text */
+  --clr-gold:      #d4a8c1;   /* warm pinkish-gold */
+
+  /* Gradients */
+  --grad-hero:     linear-gradient(135deg, #0d0810 0%, #1a0828 50%, #0d0810 100%);
+  --grad-glow:     radial-gradient(ellipse 60% 40% at 50% 0%, rgba(199,88,126,0.18) 0%, transparent 70%);
+  --grad-card:     linear-gradient(145deg, rgba(92,26,107,0.15), rgba(199,88,126,0.08));
+  --grad-btn:      linear-gradient(135deg, #5c1a6b, #c7587e);
+  --grad-text:     linear-gradient(135deg, #f0a3bc, #c7587e, #c4a0d4);
+
+  /* Typography */
+  --font-head:     'Playfair Display', Georgia, serif;
+  --font-body:     'DM Sans', sans-serif;
+  --font-script:   'Dancing Script', cursive;
+
+  /* Spacing scale */
+  --space-xs:  0.5rem;
+  --space-sm:  1rem;
+  --space-md:  2rem;
+  --space-lg:  4rem;
+  --space-xl:  8rem;
+
+  /* Border radius */
+  --radius-sm:  8px;
+  --radius-md:  16px;
+  --radius-lg:  32px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Shadows */
+  --shadow-glow: 0 0 40px rgba(199,88,126,0.25);
+  --shadow-card: 0 8px 32px rgba(0,0,0,0.5);
+}
+
+/* ── 3. RESET & BASE ────────────────────────────────────────── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;  /* smooth anchor scrolling */
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--clr-bg);
+  color: var(--clr-text);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;       /* prevent horizontal scroll on animations */
+  cursor: none;             /* we will use a custom cursor */
+}
+
+/* Scrollbar styling — dark with rose accent */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--clr-bg); }
+::-webkit-scrollbar-thumb { background: var(--clr-plum); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--clr-rose); }
+
+/* ── 4. CUSTOM CURSOR ───────────────────────────────────────── */
+.cursor {
+  width: 10px;
+  height: 10px;
+  background: var(--clr-rose);
+  border-radius: 50%;
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, background 0.2s;
+}
+
+.cursor-follower {
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid rgba(199,88,126,0.5);
+  border-radius: 50%;
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: 0.12s ease-out;
+}
+
+/* Cursor grows when hovering interactive elements */
+body:has(a:hover, button:hover, .card:hover) .cursor {
+  width: 20px; height: 20px;
+  background: var(--clr-blush);
+}
+
+/* ── 5. PARTICLE / FLOATING PETALS CANVAS ───────────────────── */
+#particles-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+}
+
+/* ── 6. PAGE WRAPPER ────────────────────────────────────────── */
+.page-wrapper {
+  position: relative;
+  z-index: 1;            /* sits above canvas */
+  min-height: 100vh;
+}
+
+/* ── 7. NAVIGATION ──────────────────────────────────────────── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 1.2rem var(--space-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* Glassmorphism navbar */
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(13, 8, 16, 0.75);
+  border-bottom: 1px solid rgba(199,88,126,0.1);
+  transition: var(--transition);
+}
+
+/* Logo / site name */
+.nav-logo {
+  font-family: var(--font-script);
+  font-size: 1.6rem;
+  color: var(--clr-blush);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  /* subtle shimmer animation */
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Nav links container */
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+/* Individual link */
+.nav-links a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--clr-lilac);
+  text-decoration: none;
+  position: relative;
+  transition: color var(--transition);
+}
+
+/* Underline animation on hover */
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--clr-rose);
+  transition: width var(--transition);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--clr-blush);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+/* Hamburger menu for mobile */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+
+.hamburger span {
+  width: 24px; height: 2px;
+  background: var(--clr-rose);
+  border-radius: 2px;
+  transition: var(--transition);
+  display: block;
+}
+
+/* ── 8. HERO SECTION ────────────────────────────────────────── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-xl) var(--space-md);
+  background: var(--grad-hero);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Radial glow behind hero content */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -20%; left: 50%;
+  transform: translateX(-50%);
+  width: 800px; height: 600px;
+  background: var(--grad-glow);
+  pointer-events: none;
+  animation: pulseGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes pulseGlow {
+  from { opacity: 0.6; transform: translateX(-50%) scale(1); }
+  to   { opacity: 1;   transform: translateX(-50%) scale(1.12); }
+}
+
+.hero-content {
+  max-width: 900px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Small label above name */
+.hero-pretitle {
+  font-family: var(--font-script);
+  font-size: 1.4rem;
+  color: var(--clr-rose);
+  margin-bottom: var(--space-xs);
+  opacity: 0;
+  animation: fadeUp 0.9s ease forwards 0.3s;
+}
+
+/* Main hero name */
+.hero-title {
+  font-family: var(--font-head);
+  font-size: clamp(3.5rem, 10vw, 8rem);
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  opacity: 0;
+  animation: fadeUp 0.9s ease forwards 0.5s;
+}
+
+/* Subtitle / tagline */
+.hero-subtitle {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  color: var(--clr-lilac);
+  font-weight: 300;
+  margin-top: var(--space-sm);
+  letter-spacing: 0.06em;
+  opacity: 0;
+  animation: fadeUp 0.9s ease forwards 0.75s;
+}
+
+/* CTA button row */
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: var(--space-md);
+  opacity: 0;
+  animation: fadeUp 0.9s ease forwards 1s;
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--clr-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fadeIn 1s ease forwards 1.5s;
+}
+
+.scroll-line {
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, var(--clr-rose), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; transform: scaleY(1); }
+  50%       { opacity: 1;   transform: scaleY(1.3); }
+}
+
+/* ── 9. SECTION SHARED STYLES ──────────────────────────────── */
+section {
+  padding: var(--space-xl) var(--space-md);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Decorative section title */
+.section-label {
+  font-family: var(--font-script);
+  font-size: 1rem;
+  color: var(--clr-rose);
+  letter-spacing: 0.1em;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  font-family: var(--font-head);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--clr-text);
+  margin-bottom: var(--space-md);
+}
+
+/* Gradient underline accent under section title */
+.section-title span {
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Divider line with glow */
+.divider {
+  width: 60px; height: 2px;
+  background: var(--grad-btn);
+  border-radius: 1px;
+  margin: var(--space-sm) 0 var(--space-md);
+  box-shadow: var(--shadow-glow);
+}
+
+/* ── 10. BUTTONS ────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 2rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: none;
+  transition: var(--transition);
+  border: none;
+}
+
+/* Primary filled button */
+.btn-primary {
+  background: var(--grad-btn);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(199,88,126,0.35);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(199,88,126,0.55);
+}
+
+/* Outline ghost button */
+.btn-outline {
+  background: transparent;
+  color: var(--clr-blush);
+  border: 1px solid rgba(199,88,126,0.4);
+}
+
+.btn-outline:hover {
+  background: rgba(199,88,126,0.08);
+  border-color: var(--clr-rose);
+  transform: translateY(-2px);
+}
+
+/* ── 11. CARDS ──────────────────────────────────────────────── */
+.card {
+  background: var(--grad-card);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  transition: var(--transition);
+  backdrop-filter: blur(8px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle shimmer on hover */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.04), transparent);
+  transition: left 0.6s ease;
+}
+
+.card:hover::before { left: 140%; }
+
+.card:hover {
+  border-color: rgba(199,88,126,0.4);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card), 0 0 0 1px rgba(199,88,126,0.1);
+}
+
+/* ── 12. GRID LAYOUTS ───────────────────────────────────────── */
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-md); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); }
+
+/* ── 13. SKILL TAGS / BADGES ────────────────────────────────── */
+.tag {
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  background: rgba(92,26,107,0.35);
+  border: 1px solid rgba(196,160,212,0.25);
+  color: var(--clr-lilac);
+  transition: var(--transition);
+}
+
+.tag:hover {
+  background: rgba(199,88,126,0.2);
+  border-color: var(--clr-rose);
+  color: var(--clr-blush);
+}
+
+/* ── 14. REVEAL ANIMATIONS (triggered by JS IntersectionObserver) */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered children */
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal-stagger.visible > *:nth-child(1) { opacity:1; transform:none; transition-delay:0.0s; }
+.reveal-stagger.visible > *:nth-child(2) { opacity:1; transform:none; transition-delay:0.15s; }
+.reveal-stagger.visible > *:nth-child(3) { opacity:1; transform:none; transition-delay:0.3s; }
+.reveal-stagger.visible > *:nth-child(4) { opacity:1; transform:none; transition-delay:0.45s; }
+.reveal-stagger.visible > *:nth-child(5) { opacity:1; transform:none; transition-delay:0.6s; }
+.reveal-stagger.visible > *:nth-child(6) { opacity:1; transform:none; transition-delay:0.75s; }
+
+/* ── 15. SHARED KEYFRAMES ───────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(30px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity:0; }
+  to   { opacity:1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── 16. PROGRESS BAR (skills page) ────────────────────────── */
+.progress-bar-wrap {
+  width: 100%;
+  height: 6px;
+  background: var(--clr-border);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--grad-btn);
+  width: 0%;                /* starts at 0; JS animates to target */
+  transition: width 1.4s cubic-bezier(0.4,0,0.2,1);
+  box-shadow: 0 0 10px rgba(199,88,126,0.5);
+}
+
+/* ── 17. TIMELINE (about/journey page) ─────────────────────── */
+.timeline {
+  position: relative;
+  padding-left: 2.5rem;
+}
+
+/* Vertical line */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 8px; top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--clr-rose), transparent);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: var(--space-md);
+}
+
+/* Dot on the line */
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -2.15rem; top: 6px;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--clr-rose);
+  border: 2px solid var(--clr-bg);
+  box-shadow: 0 0 8px rgba(199,88,126,0.6);
+}
+
+.timeline-date {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--clr-rose);
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.timeline-title {
+  font-family: var(--font-head);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--clr-text);
+  margin-bottom: 0.35rem;
+}
+
+.timeline-desc {
+  color: var(--clr-muted);
+  font-size: 0.9rem;
+}
+
+/* ── 18. BLOG / JOURNAL CARDS ───────────────────────────────── */
+.blog-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.blog-card .blog-thumb {
+  width: 100%; height: 200px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  filter: brightness(0.7) saturate(0.8);
+  transition: filter var(--transition);
+}
+
+.blog-card:hover .blog-thumb {
+  filter: brightness(0.85) saturate(1);
+}
+
+.blog-category {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--clr-rose);
+}
+
+.blog-title {
+  font-family: var(--font-head);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--clr-text);
+  line-height: 1.3;
+}
+
+.blog-excerpt {
+  font-size: 0.88rem;
+  color: var(--clr-muted);
+  line-height: 1.6;
+}
+
+/* ── 19. CONTACT FORM ───────────────────────────────────────── */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--clr-lilac);
+  margin-bottom: 0.5rem;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.9rem 1.2rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+  color: var(--clr-text);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--clr-rose);
+  box-shadow: 0 0 0 3px rgba(199,88,126,0.12);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--clr-muted);
+}
+
+/* ── 20. FOOTER ─────────────────────────────────────────────── */
+footer {
+  border-top: 1px solid var(--clr-border);
+  padding: var(--space-lg) var(--space-md) var(--space-md);
+  text-align: center;
+}
+
+.footer-name {
+  font-family: var(--font-script);
+  font-size: 2rem;
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 1rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  list-style: none;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--clr-muted);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.footer-links a:hover { color: var(--clr-blush); }
+
+.footer-copy {
+  font-size: 0.75rem;
+  color: var(--clr-muted);
+}
+
+/* ── 21. AUDIO PLAYER BAR ───────────────────────────────────── */
+.audio-bar {
+  position: fixed;
+  bottom: 1.5rem; right: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(22,15,30,0.85);
+  border: 1px solid rgba(199,88,126,0.25);
+  border-radius: var(--radius-full);
+  padding: 0.6rem 1.2rem;
+  backdrop-filter: blur(16px);
+  z-index: 100;
+  transition: var(--transition);
+}
+
+.audio-bar:hover { border-color: var(--clr-rose); }
+
+.audio-btn {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: var(--grad-btn);
+  color: #fff;
+  font-size: 0.85rem;
+  cursor: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition);
+  flex-shrink: 0;
+}
+
+.audio-btn:hover { transform: scale(1.1); }
+
+.audio-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--clr-lilac);
+  white-space: nowrap;
+}
+
+/* Animated equaliser bars (visual only) */
+.eq-bars {
+  display: flex;
+  gap: 3px;
+  align-items: flex-end;
+  height: 16px;
+}
+
+.eq-bar {
+  width: 3px;
+  background: var(--clr-rose);
+  border-radius: 1.5px;
+  animation: eqAnim 0.8s ease-in-out infinite alternate;
+  transform-origin: bottom;
+}
+
+.eq-bar:nth-child(1) { height: 8px;  animation-delay: 0.0s; }
+.eq-bar:nth-child(2) { height: 14px; animation-delay: 0.15s; }
+.eq-bar:nth-child(3) { height: 10px; animation-delay: 0.3s; }
+.eq-bar:nth-child(4) { height: 16px; animation-delay: 0.1s; }
+
+@keyframes eqAnim {
+  from { transform: scaleY(0.4); }
+  to   { transform: scaleY(1); }
+}
+
+/* Hide bars when paused */
+.eq-bars.paused .eq-bar { animation-play-state: paused; }
+
+/* ── 22. PAGE TRANSITION OVERLAY ────────────────────────────── */
+.page-transition {
+  position: fixed;
+  inset: 0;
+  background: var(--clr-bg);
+  z-index: 5000;
+  transform: translateY(100%);
+  pointer-events: none;
+}
+
+.page-transition.slide-in  { animation: transIn  0.45s ease forwards; }
+.page-transition.slide-out { animation: transOut 0.45s ease forwards 0.45s; }
+
+@keyframes transIn  { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes transOut { from { transform: translateY(0); }   to { transform: translateY(-100%); } }
+
+/* ── 23. SOCIAL ICONS ───────────────────────────────────────── */
+.social-icons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin: var(--space-sm) 0;
+}
+
+.social-icon {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--clr-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--clr-lilac);
+  text-decoration: none;
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.social-icon:hover {
+  border-color: var(--clr-rose);
+  color: var(--clr-blush);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(199,88,126,0.25);
+}
+
+/* ── 24. IMAGE GALLERY ──────────────────────────────────────── */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-sm);
+}
+
+.gallery-item {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  position: relative;
+}
+
+.gallery-item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease, filter 0.4s ease;
+  filter: brightness(0.75) saturate(0.9);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.06);
+  filter: brightness(0.9) saturate(1.1);
+}
+
+.gallery-item-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(13,8,16,0.8), transparent);
+  opacity: 0;
+  transition: opacity var(--transition);
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem;
+}
+
+.gallery-item:hover .gallery-item-overlay { opacity: 1; }
+
+/* ── 25. RESPONSIVE BREAKPOINTS ─────────────────────────────── */
+@media (max-width: 900px) {
+  nav { padding: 1rem var(--space-md); }
+
+  .nav-links {
+    position: fixed;
+    top: 0; right: -100%;
+    height: 100vh;
+    width: 260px;
+    background: rgba(13,8,16,0.97);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-left: 1px solid var(--clr-border);
+    transition: right 0.4s ease;
+    z-index: 999;
+  }
+
+  .nav-links.open { right: 0; }
+
+  .hamburger { display: flex; z-index: 1001; }
+
+  .grid-2,
+  .grid-3 { grid-template-columns: 1fr; }
+
+  section { padding: var(--space-lg) var(--space-sm); }
+}
+
+@media (max-width: 500px) {
+  .hero-title { font-size: 3rem; }
+  .audio-bar  { right: 1rem; bottom: 1rem; }
+}

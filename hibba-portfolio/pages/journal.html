@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============================================================
+       PAGE: Journal (pages/journal.html)
+       Description: Personal blog / writing page — grid of post
+                    cards with categories, dates, and excerpts
+       ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Hibba Saleem's journal — essays, reflections, and thoughts on tech, life, and creativity." />
+  <title>Journal | Hibba Saleem</title>
+
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* ── Page hero ────────────────────────────────────────────── */
+    .page-hero {
+      padding: 10rem var(--space-md) 5rem;
+      text-align: center;
+      background: var(--grad-hero);
+      position: relative; overflow: hidden;
+    }
+    .page-hero::before {
+      content: ''; position: absolute; bottom: -2px; left: 0; right: 0;
+      height: 80px; background: linear-gradient(to bottom, transparent, var(--clr-bg));
+    }
+    .page-hero-label { font-family: var(--font-script); font-size:1.2rem; color: var(--clr-rose); margin-bottom:0.5rem; }
+    .page-hero-title {
+      font-family: var(--font-head); font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 900;
+      background: var(--grad-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+
+    /* ── Featured post (large card) ─────────────────────────── */
+    .featured-post {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 0;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--clr-border);
+      margin-bottom: var(--space-lg);
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition);
+    }
+
+    .featured-post:hover {
+      border-color: rgba(199,88,126,0.4);
+      box-shadow: var(--shadow-card);
+    }
+
+    /*
+      IMAGE NOTE: Featured post banner image
+      Add: images/journal-featured.jpg  (landscape, ~1200×700px)
+      Replace gradient below with:
+        background-image: url('../images/journal-featured.jpg');
+    */
+    .featured-post-img {
+       background-image: url('../images/journal featured.jpg');
+      background-size: cover;
+      background-position: center;
+      min-height: 320px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .featured-post-img::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, transparent 60%, var(--clr-surface));
+    }
+
+    .featured-badge {
+      position: absolute;
+      top: 1.2rem; left: 1.2rem;
+      background: var(--grad-btn);
+      border-radius: var(--radius-full);
+      padding: 0.3rem 0.9rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: white;
+      text-transform: uppercase;
+      z-index: 1;
+    }
+
+    .featured-post-body {
+      background: var(--clr-surface);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .featured-post-category {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--clr-rose);
+      font-weight: 600;
+    }
+
+    .featured-post-title {
+      font-family: var(--font-head);
+      font-size: clamp(1.3rem, 3vw, 1.8rem);
+      font-weight: 700;
+      line-height: 1.25;
+      transition: color var(--transition);
+    }
+
+    .featured-post:hover .featured-post-title { color: var(--clr-blush); }
+
+    .featured-post-excerpt {
+      font-size: 0.9rem;
+      color: var(--clr-muted);
+      line-height: 1.7;
+    }
+
+    .featured-post-meta {
+      font-size: 0.75rem;
+      color: var(--clr-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* ── Posts grid ───────────────────────────────────────────── */
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .post-card {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Post thumbnail */
+    /*
+      IMAGE NOTE: Blog post thumbnails
+      Add images:  images/post-1.jpg  through  post-5.jpg  (4:3, ~600×450px)
+      Replace gradient backgrounds below with:
+        background-image: url('../images/post-1.jpg');
+    */
+    .post-thumb {
+      height: 180px;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.5s ease;
+      overflow: hidden;
+    }
+
+    .post-card:hover .post-thumb { transform: scale(1.03); }
+
+    .post-body {
+      background: var(--grad-card);
+      border: 1px solid var(--clr-border);
+      border-top: none;
+      border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+      padding: 1.2rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      transition: border-color var(--transition);
+    }
+
+    .post-card:hover .post-body { border-color: rgba(199,88,126,0.3); }
+
+    .post-date {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--clr-muted);
+    }
+
+    .post-title {
+      font-family: var(--font-head);
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.3;
+      transition: color var(--transition);
+      flex: 1;
+    }
+
+    .post-card:hover .post-title { color: var(--clr-rose); }
+
+    .post-excerpt {
+      font-size: 0.82rem;
+      color: var(--clr-muted);
+      line-height: 1.6;
+    }
+
+    .post-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--clr-border);
+    }
+
+    .read-more {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--clr-rose);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: gap var(--transition);
+    }
+
+    .post-card:hover .read-more { gap: 0.6rem; }
+
+    /* ── Quote callout ────────────────────────────────────────── */
+    .quote-block {
+      border-left: 3px solid var(--clr-rose);
+      padding: 1.5rem 2rem;
+      background: rgba(199,88,126,0.05);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: var(--space-lg) 0;
+    }
+
+    .quote-block blockquote {
+      font-family: var(--font-head);
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-style: italic;
+      color: var(--clr-blush);
+      line-height: 1.5;
+      margin-bottom: 0.75rem;
+    }
+
+    .quote-block cite {
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      color: var(--clr-muted);
+    }
+
+    @media (max-width: 900px) {
+      .featured-post { grid-template-columns: 1fr; }
+      .featured-post-img { min-height: 220px; }
+      .featured-post-img::after { background: linear-gradient(to bottom, transparent 60%, var(--clr-surface)); }
+    }
+
+    @media (max-width: 600px) {
+      .posts-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor-follower" aria-hidden="true"></div>
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+  <div class="page-transition" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <nav aria-label="Main navigation">
+    <a href="../index.html" class="nav-logo">Hibba Saleem</a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="journal.html" aria-current="page">Journal</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <p class="page-hero-label">words & thoughts</p>
+    <h1 class="page-hero-title">My Journal</h1>
+  </div>
+
+  <main>
+    <section aria-labelledby="journal-heading">
+      <div class="reveal">
+        <span class="section-label">latest entries</span>
+        <h2 class="section-title" id="journal-heading">Writing from the <span>inside out</span></h2>
+        <div class="divider"></div>
+        <p style="color:var(--clr-muted); max-width:580px; margin-bottom:var(--space-md);">
+          A space for essays, reflections, and half-finished thoughts on technology,
+          creativity, and being a young woman figuring things out.
+        </p>
+      </div>
+
+      <!-- Featured (hero) post -->
+      <a href="#" class="featured-post reveal" aria-label="Read featured post: Why I Started Writing">
+        <div class="featured-post-img">
+          <!--
+            IMAGE NOTE: Replace the gradient background above with:
+              style="background-image: url('../images/journal-featured.jpg');"
+            This is your main blog header image — something atmospheric,
+            maybe a flat-lay of a notebook, a dark desk scene, etc.
+          -->
+          <span class="featured-badge">Featured</span>
+        </div>
+        <div class="featured-post-body">
+          <p class="featured-post-category">Reflection · Personal</p>
+          <h3 class="featured-post-title">Why I Started Writing (and Why I'll Never Stop)</h3>
+          <p class="featured-post-excerpt">
+            I didn't start journaling to become a writer. I started because some
+            feelings are too tangled to just feel — they need to be untangled on paper.
+          </p>
+          <div class="featured-post-meta">
+            <i class="fa-regular fa-calendar-days"></i>
+            <span>2025 · 5 min read</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Quote callout -->
+      <div class="quote-block reveal">
+        <blockquote>
+          "I write because I don't know what I think until I read what I say."
+        </blockquote>
+        <cite>— Flannery O'Connor</cite>
+      </div>
+
+      <!-- Posts grid -->
+      <div class="posts-grid reveal-stagger">
+
+        <!-- Post 1 -->
+        <article>
+          <a href="#" class="post-card card" aria-label="Read: What CS taught me about storytelling">
+            <!--
+              IMAGE NOTE: Post thumbnail — add your own image or mood photo
+              Replace the style attribute with your image path
+            -->
+            <div class="post-thumb"
+     style="background-image: url('../images/post 1.jpg');">
+</div>
+            <div class="post-body">
+              <p class="blog-category">Tech & Creativity</p>
+              <p class="post-date">2025 · 4 min read</p>
+              <h3 class="post-title">What Computer Science Taught Me About Storytelling</h3>
+              <p class="post-excerpt">
+                Logic and narrative have more in common than you'd think. Both are
+                about structure, flow, and making something complex feel simple.
+              </p>
+              <div class="post-footer">
+                <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+                  <span class="tag">Tech</span><span class="tag">Writing</span>
+                </div>
+                <span class="read-more">Read <i class="fa-solid fa-arrow-right"></i></span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <!-- Post 2 -->
+        <article>
+          <a href="#" class="post-card card" aria-label="Read: On being a girl in tech">
+            <div class="post-thumb"
+                 style="background-image: url('../images/post 2.jpg');"
+                 role="img" aria-label="Post 2 thumbnail"></div>
+            <div class="post-body">
+              <p class="blog-category">Personal Essay</p>
+              <p class="post-date">2025 · 6 min read</p>
+              <h3 class="post-title">On Being a Girl in Tech — An Honest Essay</h3>
+              <p class="post-excerpt">
+                The rooms I walk into. The questions I'm asked. The assumptions I
+                correct. This is what it's actually like.
+              </p>
+              <div class="post-footer">
+                <div style="display:flex; gap:0.4rem;">
+                  <span class="tag">Life</span><span class="tag">Tech</span>
+                </div>
+                <span class="read-more">Read <i class="fa-solid fa-arrow-right"></i></span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <!-- Post 3 -->
+        <article>
+          <a href="#" class="post-card card" aria-label="Read: Notebooks I've filled">
+            <div class="post-thumb"
+                 style="background-image: url('../images/post 3.jpg');"
+                 role="img" aria-label="Post 3 thumbnail"></div>
+            <div class="post-body">
+              <p class="blog-category">Journaling</p>
+              <p class="post-date">2025 · 3 min read</p>
+              <h3 class="post-title">Every Notebook I've Ever Filled, Ranked</h3>
+              <p class="post-excerpt">
+                An entirely serious ranking of journals by aesthetic, paper quality,
+                and how many existential spirals they witnessed.
+              </p>
+              <div class="post-footer">
+                <div style="display:flex; gap:0.4rem;">
+                  <span class="tag">Journaling</span>
+                </div>
+                <span class="read-more">Read <i class="fa-solid fa-arrow-right"></i></span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <!-- Post 4 -->
+        <article>
+          <a href="#" class="post-card card" aria-label="Read: UAE: my home, my backdrop">
+            <div class="post-thumb"
+                 style="background-image: url('../images/post 4.jpg');"
+                 role="img" aria-label="Post 4 thumbnail"></div>
+            <div class="post-body">
+              <p class="blog-category">Place & Identity</p>
+              <p class="post-date">2025 · 5 min read</p>
+              <h3 class="post-title">UAE: My Home, My Backdrop, My Contradiction</h3>
+              <p class="post-excerpt">
+                Growing up between cultures, skyscrapers, and desert sunsets —
+                what it means to call the UAE home.
+              </p>
+              <div class="post-footer">
+                <div style="display:flex; gap:0.4rem;">
+                  <span class="tag">Identity</span><span class="tag">UAE</span>
+                </div>
+                <span class="read-more">Read <i class="fa-solid fa-arrow-right"></i></span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <!-- Post 5 -->
+        <article>
+          <a href="#" class="post-card card" aria-label="Read: A love letter to dark mode">
+            <div class="post-thumb"
+                 style="background-image: url('../images/post 5.jpg');"
+                 role="img" aria-label="Post 5 thumbnail"></div>
+            <div class="post-body">
+              <p class="blog-category">Tech & Aesthetics</p>
+              <p class="post-date">2025 · 2 min read</p>
+              <h3 class="post-title">A Love Letter to Dark Mode (and Everyone Who Gets It)</h3>
+              <p class="post-excerpt">
+                It's not just a setting. It's a lifestyle, a preference, and honestly
+                a personality trait at this point.
+              </p>
+              <div class="post-footer">
+                <div style="display:flex; gap:0.4rem;">
+                  <span class="tag">Aesthetic</span><span class="tag">Tech</span>
+                </div>
+                <span class="read-more">Read <i class="fa-solid fa-arrow-right"></i></span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+      </div><!-- /posts-grid -->
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-name">Hibba Saleem</div>
+    <ul class="footer-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="journal.html">Journal</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <p class="footer-copy">© <span id="current-year"></span> Hibba Saleem · Made with 🌸 in the UAE</p>
+  </footer>
+
+  <!-- Audio -->
+  <audio id="bg-audio" loop preload="none">
+    <source src="../audio/Music.mp3" type="audio/mpeg" />
+  </audio>
+  <div class="audio-bar">
+    <button id="audio-btn" class="audio-btn" aria-label="Play music">♪</button>
+    <span class="audio-label">Music</span>
+    <div class="eq-bars paused" aria-hidden="true">
+      <div class="eq-bar"></div><div class="eq-bar"></div>
+      <div class="eq-bar"></div><div class="eq-bar"></div>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

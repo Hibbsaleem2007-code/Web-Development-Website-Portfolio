@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============================================================
+       PAGE: About (pages/about.html)
+       Description: Personal story, education timeline, interests,
+                    hobbies, and a soft skills / tools section
+       ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="About Hibba Saleem — CS student, writer, and creative from the UAE." />
+  <title>About | Hibba Saleem</title>
+
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* ── Page hero banner ─────────────────────────────────────── */
+    .page-hero {
+      padding: 10rem var(--space-md) 5rem;
+      text-align: center;
+      background: var(--grad-hero);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0; right: 0;
+      height: 80px;
+      background: linear-gradient(to bottom, transparent, var(--clr-bg));
+      pointer-events: none;
+    }
+
+    .page-hero-label {
+      font-family: var(--font-script);
+      font-size: 1.2rem;
+      color: var(--clr-rose);
+      margin-bottom: 0.5rem;
+    }
+
+    .page-hero-title {
+      font-family: var(--font-head);
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 900;
+      background: var(--grad-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── Two-column about layout ─────────────────────────────── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Left column: portrait + quick facts */
+    .about-portrait-wrap {
+      position: sticky;
+      top: 100px;        /* sticks below navbar when scrolling */
+      text-align: center;
+    }
+
+    .about-portrait {
+      width: 100%; max-width: 320px;
+      aspect-ratio: 3/4;
+      border-radius: var(--radius-md);
+      /* REPLACE: add your actual photo */
+      /* background-image: url('../images/hibba-about.jpg'); */
+    background-image: url('../images/About.jpg');
+      background-size: cover;
+      background-position: center;
+      margin: 0 auto var(--space-md);
+      border: 1px solid var(--clr-border);
+      box-shadow: var(--shadow-card);
+      display: flex; align-items: flex-end; justify-content: center;
+      padding-bottom: 1.5rem;
+    }
+
+    /* Name badge at bottom of portrait */
+    .portrait-badge {
+      background: rgba(13,8,16,0.85);
+      border: 1px solid rgba(199,88,126,0.3);
+      border-radius: var(--radius-full);
+      padding: 0.5rem 1.2rem;
+      font-family: var(--font-script);
+      font-size: 1.1rem;
+      color: var(--clr-blush);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Quick info pills */
+    .info-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      justify-content: center;
+      margin-top: var(--space-sm);
+    }
+
+    .info-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.9rem;
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      color: var(--clr-lilac);
+    }
+
+    .info-pill i { color: var(--clr-rose); }
+
+    /* ── Skill bar section ────────────────────────────────────── */
+    .skill-list { display: flex; flex-direction: column; gap: 1.2rem; }
+
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.35rem;
+      font-size: 0.85rem;
+      color: var(--clr-lilac);
+      font-weight: 500;
+    }
+
+    .skill-pct { color: var(--clr-rose); }
+
+    /* ── Hobby cards ──────────────────────────────────────────── */
+    .hobby-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .hobby-card {
+      background: var(--grad-card);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: var(--transition);
+    }
+
+    .hobby-card:hover {
+      border-color: rgba(199,88,126,0.4);
+      transform: translateY(-3px);
+    }
+
+    .hobby-icon {
+      font-size: 1.6rem;
+      width: 44px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .hobby-card h4 { font-size: 0.95rem; font-weight: 500; margin-bottom: 0.2rem; }
+    .hobby-card p  { font-size: 0.78rem; color: var(--clr-muted); line-height: 1.5; }
+
+    /* ── Fun fact list ────────────────────────────────────────── */
+    .fun-facts li {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--clr-border);
+      font-size: 0.9rem;
+      color: var(--clr-lilac);
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+    }
+
+    .fun-facts li::before {
+      content: '✦';
+      color: var(--clr-rose);
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 900px) {
+      .about-grid       { grid-template-columns: 1fr; }
+      .about-portrait-wrap { position: static; }
+      .hobby-grid       { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ── Cursor & particles ──────────────────────────────────── -->
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor-follower" aria-hidden="true"></div>
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+  <div class="page-transition" aria-hidden="true"></div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       NAVIGATION
+       ══════════════════════════════════════════════════════════ -->
+  <nav aria-label="Main navigation">
+    <a href="../index.html" class="nav-logo">Hibba Saleem</a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="about.html" aria-current="page">About</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="journal.html">Journal</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════════════════
+       PAGE HERO BANNER
+       ══════════════════════════════════════════════════════════ -->
+  <div class="page-hero" role="banner">
+    <p class="page-hero-label">get to know me</p>
+    <h1 class="page-hero-title">About Me</h1>
+  </div>
+
+  <main>
+    <!-- ── Main about section ─────────────────────────────────── -->
+    <section aria-label="About Hibba">
+      <div class="about-grid">
+
+        <!-- LEFT COLUMN: portrait + quick facts -->
+        <div class="about-portrait-wrap reveal">
+
+          <!-- Portrait -->
+          <!--
+            IMAGE NOTE:
+            Add a vertical (portrait-oriented) photo of yourself:
+              images/hibba-about.jpg   (recommended ~600×800 px)
+            Then replace the gradient background:
+              background-image: url('../images/hibba-about.jpg');
+          -->
+          <div class="about-portrait" role="img" aria-label="Photo of Hibba Saleem">
+            <span class="portrait-badge">Hibba Saleem</span>
+          </div>
+
+          <!-- Quick info pills -->
+          <div class="info-pills">
+            <span class="info-pill"><i class="fa-solid fa-location-dot"></i> UAE</span>
+            <span class="info-pill"><i class="fa-solid fa-graduation-cap"></i> CS Student</span>
+            <span class="info-pill"><i class="fa-solid fa-pen-nib"></i> Writer</span>
+          </div>
+
+          <!-- Social links -->
+          <div class="social-icons" style="margin-top:1.5rem;">
+            <!-- Replace '#' with real URLs -->
+            <a href="#" class="social-icon" aria-label="LinkedIn" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="social-icon" aria-label="GitHub" target="_blank"><i class="fa-brands fa-github"></i></a>
+            <a href="#" class="social-icon" aria-label="Instagram" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: bio, timeline, skills -->
+        <div>
+          <!-- Bio -->
+          <div class="reveal">
+            <span class="section-label">my story</span>
+            <h2 class="section-title">Hello, <span>I'm Hibba</span></h2>
+            <div class="divider"></div>
+            <p style="color:var(--clr-lilac); line-height:1.9; margin-bottom:1rem;">
+              I'm a Computer Science student based in the UAE with a deep love for
+              technology and storytelling. I believe that the best code is written
+              with the same intentionality as a well-crafted sentence — clear,
+              purposeful, and human.
+            </p>
+            <p style="color:var(--clr-muted); line-height:1.9; margin-bottom:var(--space-md);">
+              When I'm not in class or buried in a project, you'll find me
+              journaling my thoughts, reading fiction that transports me somewhere
+              new, or exploring the creative side of tech through design and web
+              development. This portfolio is my little corner of the internet — a
+              living record of everything I'm building and becoming.
+            </p>
+          </div>
+
+          <!-- Education / journey timeline -->
+          <div class="reveal">
+            <span class="section-label">my journey</span>
+            <h3 style="font-family:var(--font-head); font-size:1.6rem; margin-bottom:var(--space-md);">
+              Education & Milestones
+            </h3>
+
+            <div class="timeline">
+              <!-- Timeline entry 1 -->
+              <div class="timeline-item">
+                <div class="timeline-date">Present</div>
+                <div class="timeline-title">BSc Computer Science / IT</div>
+                <div class="timeline-desc">
+                  Currently studying Computer Science, exploring programming,
+                  data structures, web development, and human-computer interaction.
+                </div>
+              </div>
+
+              <!-- Timeline entry 2 — personalise these -->
+              <div class="timeline-item">
+                <div class="timeline-date">Earlier</div>
+                <div class="timeline-title">Started Writing & Journaling</div>
+                <div class="timeline-desc">
+                  Discovered a passion for putting words to feelings — from
+                  personal journals to short-form essays and reflective writing.
+                </div>
+              </div>
+
+              <!-- Timeline entry 3 -->
+              <div class="timeline-item">
+                <div class="timeline-date">UAE</div>
+                <div class="timeline-title">Grew Up in the UAE</div>
+                <div class="timeline-desc">
+                  Born and raised in the UAE — a multicultural backdrop that shaped
+                  a curiosity about people, cultures, and how technology connects us.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Technical skills with progress bars -->
+          <div class="reveal" style="margin-top:var(--space-lg);">
+            <span class="section-label">skills</span>
+            <h3 style="font-family:var(--font-head); font-size:1.6rem; margin-bottom:var(--space-md);">
+              Technical Toolkit
+            </h3>
+
+            <!-- Each progress-bar-fill uses data-width="XX" animated by JS -->
+            <div class="skill-list">
+              <div class="skill-item">
+                <div class="skill-header"><span>HTML & CSS</span><span class="skill-pct">85%</span></div>
+                <div class="progress-bar-wrap">
+                  <div class="progress-bar-fill" data-width="85"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-header"><span>JavaScript</span><span class="skill-pct">70%</span></div>
+                <div class="progress-bar-wrap">
+                  <div class="progress-bar-fill" data-width="70"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-header"><span>Python</span><span class="skill-pct">65%</span></div>
+                <div class="progress-bar-wrap">
+                  <div class="progress-bar-fill" data-width="65"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-header"><span>UI / UX Design</span><span class="skill-pct">60%</span></div>
+                <div class="progress-bar-wrap">
+                  <div class="progress-bar-fill" data-width="60"></div>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-header"><span>Writing & Editing</span><span class="skill-pct">90%</span></div>
+                <div class="progress-bar-wrap">
+                  <div class="progress-bar-fill" data-width="90"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tool/tech tags -->
+            <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1.5rem;">
+              <span class="tag">VS Code</span>
+              <span class="tag">Git</span>
+              <span class="tag">Figma</span>
+              <span class="tag">Canva</span>
+              <span class="tag">Notion</span>
+              <span class="tag">MS Office</span>
+            </div>
+          </div>
+
+        </div><!-- /right column -->
+      </div><!-- /about-grid -->
+    </section>
+
+    <!-- ── Hobbies & interests ─────────────────────────────────── -->
+    <section aria-labelledby="hobbies-heading" class="reveal">
+      <span class="section-label">beyond code</span>
+      <h2 class="section-title" id="hobbies-heading">Things I <span>Love</span></h2>
+      <div class="divider"></div>
+
+      <div class="hobby-grid">
+        <div class="hobby-card">
+          <div class="hobby-icon">✍️</div>
+          <div>
+            <h4>Writing & Journaling</h4>
+            <p>Processing the world through words — reflections, short stories, and late-night thoughts.</p>
+          </div>
+        </div>
+        <div class="hobby-card">
+          <div class="hobby-icon">💻</div>
+          <div>
+            <h4>Tech & Programming</h4>
+            <p>Building things with code, exploring new frameworks, and nerding out on UI details.</p>
+          </div>
+        </div>
+        <div class="hobby-card">
+          <div class="hobby-icon">📚</div>
+          <div>
+            <h4>Reading</h4>
+            <p>Literary fiction, fantasy worlds, and anything that makes me think differently.</p>
+          </div>
+        </div>
+        <div class="hobby-card">
+          <div class="hobby-icon">🎨</div>
+          <div>
+            <h4>Creative Design</h4>
+            <p>Aesthetic visuals, mood boards, typography experiments, and digital art.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Fun facts ───────────────────────────────────────────── -->
+    <section aria-labelledby="facts-heading" class="reveal" style="max-width:700px;">
+      <span class="section-label">random things</span>
+      <h2 class="section-title" id="facts-heading">Fun <span>Facts</span></h2>
+      <div class="divider"></div>
+
+      <ul class="fun-facts" style="list-style:none;">
+        <li>I name all my notebooks and refuse to write in them until the cover feels "right".</li>
+        <li>My colour palette for literally everything is dark plum, rose pink, and gold.</li>
+        <li>I believe good code should read like good prose — clear and intentional.</li>
+        <li>The UAE sunsets are genuinely my screensaver and my happy place.</li>
+        <li>I have a reading journal where I rate books by how hard they made me cry.</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-name">Hibba Saleem</div>
+    <ul class="footer-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="journal.html">Journal</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <p class="footer-copy">© <span id="current-year"></span> Hibba Saleem · Made with 🌸 in the UAE</p>
+  </footer>
+
+  <!-- Audio -->
+  <audio id="bg-audio" loop preload="none">
+    <source src="../audio/music.mp3" type="audio/mpeg" />
+  </audio>
+  <div class="audio-bar">
+    <button id="audio-btn" class="audio-btn" aria-label="Play music">♪</button>
+    <span class="audio-label">music</span>
+    <div class="eq-bars paused" aria-hidden="true">
+      <div class="eq-bar"></div><div class="eq-bar"></div>
+      <div class="eq-bar"></div><div class="eq-bar"></div>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

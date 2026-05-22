@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============================================================
+       PAGE: Home (index.html)
+       Description: Landing page — hero, mini-about, featured work
+       ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Hibba Saleem — Computer Science student, writer, and creative based in the UAE." />
+  <title>Hibba Saleem | Portfolio</title>
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Font Awesome for social / UI icons (CDN) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Page-specific hero styles -->
+  <style>
+    /* ── Hero image portrait placeholder ─────────────────────── */
+    /* REPLACE: swap out the gradient blob with a real photo of Hibba */
+    .hero-portrait {
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      /* Replace this gradient with:  background-image: url('images/hibba-portrait.jpg'); */
+      background-image: url('images/your photo.jpg');
+      background-size: cover;
+      background-position: center;
+      border: 3px solid rgba(199,88,126,0.4);
+      box-shadow: 0 0 60px rgba(199,88,126,0.3), 0 0 0 12px rgba(199,88,126,0.06);
+      margin: 0 auto var(--space-md);
+      animation: float 5s ease-in-out infinite;
+      /* IMAGE PLACEHOLDER TEXT — remove when real photo is added */
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.6rem; color: rgba(255,255,255,0.3); letter-spacing: 0.08em;
+      text-align: center;
+    }
+
+    /* ── Featured section ─────────────────────────────────────── */
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: var(--space-md);
+    }
+
+    .feat-card {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .feat-card .feat-num {
+      font-family: var(--font-script);
+      font-size: 3rem;
+      color: rgba(199,88,126,0.2);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .feat-card h3 {
+      font-family: var(--font-head);
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      transition: color var(--transition);
+    }
+
+    .feat-card:hover h3 { color: var(--clr-rose); }
+
+    .feat-card p {
+      font-size: 0.85rem;
+      color: var(--clr-muted);
+      line-height: 1.6;
+    }
+
+    /* Quote / stats strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--clr-border);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-top: var(--space-xl);
+    }
+
+    .stat-cell {
+      background: var(--clr-surface);
+      padding: var(--space-md);
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: var(--font-head);
+      font-size: 2.5rem;
+      font-weight: 900;
+      background: var(--grad-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--clr-muted);
+      margin-top: 0.25rem;
+    }
+
+    @media (max-width: 900px) {
+      .featured-grid { grid-template-columns: 1fr; }
+      .stats-strip   { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── Custom cursor elements ──────────────────────────────── -->
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor-follower" aria-hidden="true"></div>
+
+  <!-- ── Floating petal particle canvas ─────────────────────── -->
+  <!-- The canvas is drawn by js/main.js — always behind content -->
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+  <!-- ── Page transition overlay ────────────────────────────── -->
+  <div class="page-transition" aria-hidden="true"></div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       NAVIGATION
+       ══════════════════════════════════════════════════════════ -->
+  <nav aria-label="Main navigation">
+    <!-- Logo — links back to home -->
+    <a href="index.html" class="nav-logo" aria-label="Hibba Saleem Home">Hibba Saleem</a>
+
+    <!-- Nav links list (hidden on mobile until hamburger is clicked) -->
+    <ul class="nav-links" role="list">
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li><a href="pages/about.html">About</a></li>
+      <li><a href="pages/portfolio.html">Portfolio</a></li>
+      <li><a href="pages/journal.html">Journal</a></li>
+      <li><a href="pages/contact.html">Contact</a></li>
+      <li><a href="pages/skills.html">Skills</a></li>
+    </ul>
+
+    <!-- Mobile hamburger button -->
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════════════════
+       HERO SECTION
+       ══════════════════════════════════════════════════════════ -->
+  <header class="hero" role="banner">
+    <div class="hero-content">
+
+      <!-- Portrait image -->
+      <!-- IMAGE NOTE: Replace the gradient div background with your actual photo.
+           Add file:  images/hibba-portrait.jpg  (square crop, ideally 600×600px)
+           Then in CSS change .hero-portrait to:
+             background-image: url('../images/hibba-portrait.jpg');
+      -->
+      <div class="hero-portrait" role="img" aria-label="Portrait of Hibba Saleem">
+      </div>
+
+      <!-- Small decorative label -->
+      <p class="hero-pretitle">✦ welcome to my world ✦</p>
+
+      <!-- Main name heading -->
+      <h1 class="hero-title">Hibba Saleem</h1>
+
+      <!-- Typewriter cycling subtitle — driven by js/main.js -->
+      <p class="hero-subtitle">
+        <span id="typewriter"></span><span style="color:var(--clr-rose)">|</span>
+      </p>
+
+      <!-- CTA buttons -->
+      <div class="hero-cta">
+        <a href="pages/portfolio.html" class="btn btn-primary">
+          <i class="fa-solid fa-folder-open"></i> View My Work
+        </a>
+        <a href="pages/contact.html" class="btn btn-outline">
+          <i class="fa-regular fa-envelope"></i> Say Hello
+        </a>
+      </div>
+    </div>
+
+    <!-- Animated scroll-down indicator -->
+    <div class="scroll-indicator" aria-hidden="true">
+      <div class="scroll-line"></div>
+      <span>scroll</span>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════════════════════════
+       FEATURED SECTIONS OVERVIEW
+       ══════════════════════════════════════════════════════════ -->
+  <main>
+    <section aria-labelledby="featured-heading">
+      <div class="reveal">
+        <span class="section-label">explore</span>
+        <h2 class="section-title" id="featured-heading">A space that's <span>entirely mine</span></h2>
+        <div class="divider"></div>
+      </div>
+
+      <!-- Three feature cards linking to sub-pages -->
+      <div class="featured-grid reveal-stagger">
+
+        <!-- Card 1: About -->
+        <a href="pages/about.html" class="feat-card card">
+          <div class="feat-num">01</div>
+          <h3>About Me</h3>
+          <p>Who I am, where I'm from, and the story behind the screen — a CS student with ink-stained fingers.</p>
+        </a>
+
+        <!-- Card 2: Portfolio -->
+        <a href="pages/portfolio.html" class="feat-card card">
+          <div class="feat-num">02</div>
+          <h3>Portfolio</h3>
+          <p>Projects, experiments, and ideas brought to life — web development, design, and creative tech.</p>
+        </a>
+
+        <!-- Card 3: Journal -->
+        <a href="pages/journal.html" class="feat-card card">
+          <div class="feat-num">03</div>
+          <h3>Journal</h3>
+          <p>Thoughts, reflections, and essays from a girl who processes the world one paragraph at a time.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- ── Stats strip ─────────────────────────────────────────── -->
+    <section aria-label="Quick facts">
+      <div class="stats-strip reveal">
+        <div class="stat-cell">
+          <span class="stat-num">UAE</span>
+          <span class="stat-label">Based In</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-num">CS</span>
+          <span class="stat-label">Studying</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-num">✍️</span>
+          <span class="stat-label">Passion</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Short intro blurb ────────────────────────────────────── -->
+    <section class="reveal" aria-labelledby="intro-heading" style="text-align:center; max-width:680px;">
+      <span class="section-label">a little about</span>
+      <h2 class="section-title" id="intro-heading">Hi, I'm <span>Hibba</span></h2>
+      <div class="divider" style="margin:0 auto var(--space-md);"></div>
+      <p style="color:var(--clr-lilac); font-size:1.05rem; line-height:1.9;">
+        A Computer Science student from the UAE who finds beauty at the intersection
+        of code and creativity. When I'm not debugging, I'm journaling, reading,
+        or losing track of time in a good story.
+      </p>
+      <div style="margin-top:var(--space-md);">
+        <a href="pages/about.html" class="btn btn-outline">Read More About Me</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════════════════════════════════════════════════════════
+       FOOTER
+       ══════════════════════════════════════════════════════════ -->
+  <footer>
+    <div class="footer-name">Hibba Saleem</div>
+
+    <!-- Social icons -->
+    <!-- SOCIAL NOTE: Replace '#' with your real profile URLs -->
+    <div class="social-icons">
+      <a href="#" class="social-icon" aria-label="LinkedIn" target="_blank" rel="noopener">
+        <i class="fa-brands fa-linkedin-in"></i>
+      </a>
+      <a href="#" class="social-icon" aria-label="GitHub" target="_blank" rel="noopener">
+        <i class="fa-brands fa-github"></i>
+      </a>
+      <a href="#" class="social-icon" aria-label="Instagram" target="_blank" rel="noopener">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+    </div>
+
+    <!-- Page links -->
+    <ul class="footer-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="pages/about.html">About</a></li>
+      <li><a href="pages/portfolio.html">Portfolio</a></li>
+      <li><a href="pages/journal.html">Journal</a></li>
+      <li><a href="pages/contact.html">Contact</a></li>
+      <li><a href="pages/skills.html">Skills</a></li>
+    </ul>
+
+    <p class="footer-copy">© <span id="current-year"></span> Hibba Saleem · Made with 🌸 in the UAE</p>
+  </footer>
+
+  <!-- ── Ambient audio player bar ────────────────────────────── -->
+  <!--
+       AUDIO NOTE:
+       - Add a soft ambient/lofi track to:  audio/ambient.mp3
+       - Recommended: royalty-free lofi from pixabay.com or freemusicarchive.org
+       - The player sits in the bottom-right corner and lets visitors toggle music
+  -->
+  <audio id="bg-audio" loop preload="none">
+    <source src="audio/music.mp3" type="audio/mpeg" />
+    <!-- Fallback text for unsupported browsers -->
+    Your browser does not support the audio element.
+  </audio>
+
+  <div class="audio-bar" role="complementary" aria-label="Background music controls">
+    <button id="audio-btn" class="audio-btn" aria-label="Play music" title="Toggle background music">♪</button>
+    <span class="audio-label">music</span>
+    <!-- Animated EQ bars (visual only) -->
+    <div class="eq-bars paused" aria-hidden="true">
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+    </div>
+  </div>
+
+  <!-- Main JS — loaded at end of body for performance -->
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============================================================
+       PAGE: Skills & Resume (pages/skills.html)
+       Description: Detailed skills, tools, education summary, and
+                    a downloadable CV section
+       ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Skills, tools, and academic background of Hibba Saleem — CS student from UAE." />
+  <title>Skills | Hibba Saleem</title>
+
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* ── Page hero ────────────────────────────────────────────── */
+    .page-hero {
+      padding: 10rem var(--space-md) 5rem;
+      text-align: center;
+      background: var(--grad-hero);
+      position: relative; overflow: hidden;
+    }
+    .page-hero::before {
+      content: ''; position: absolute; bottom: -2px; left: 0; right: 0;
+      height: 80px; background: linear-gradient(to bottom, transparent, var(--clr-bg));
+    }
+    .page-hero-label { font-family: var(--font-script); font-size:1.2rem; color: var(--clr-rose); margin-bottom:0.5rem; }
+    .page-hero-title {
+      font-family: var(--font-head); font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 900;
+      background: var(--grad-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+
+    /* ── Skill category grid ─────────────────────────────────── */
+    .skill-categories {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .skill-category-card {
+      padding: var(--space-md);
+    }
+
+    .skill-category-card h3 {
+      font-family: var(--font-head);
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: var(--space-sm);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .skill-category-card h3 i { color: var(--clr-rose); }
+
+    /* ── Circular / radial skill indicators ─────────────────── */
+    .radial-skills {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: var(--space-md);
+    }
+
+    .radial-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* SVG circle background + progress ring */
+    .radial-ring {
+      position: relative;
+      width: 90px; height: 90px;
+    }
+
+    .radial-ring svg {
+      transform: rotate(-90deg);
+    }
+
+    .radial-ring .bg-circle {
+      fill: none;
+      stroke: var(--clr-border);
+      stroke-width: 5;
+    }
+
+    .radial-ring .progress-circle {
+      fill: none;
+      stroke: url(#radialGrad);
+      stroke-width: 5;
+      stroke-linecap: round;
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;    /* animated by JS */
+      transition: stroke-dashoffset 1.4s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    .radial-pct {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-head);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--clr-blush);
+    }
+
+    .radial-label {
+      font-size: 0.78rem;
+      color: var(--clr-muted);
+      text-align: center;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── Tools icon grid ─────────────────────────────────────── */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 1rem;
+      margin-top: var(--space-md);
+    }
+
+    .tool-item {
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--radius-sm);
+      padding: 1.2rem 0.75rem;
+      text-align: center;
+      transition: var(--transition);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    }
+
+    .tool-item:hover {
+      border-color: var(--clr-rose);
+      transform: translateY(-3px);
+    }
+
+    .tool-item i { font-size: 1.6rem; color: var(--clr-rose); }
+    .tool-item span { font-size: 0.72rem; color: var(--clr-muted); letter-spacing: 0.06em; }
+
+    /* ── CV download card ────────────────────────────────────── */
+    .cv-card {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md);
+    }
+
+    .cv-icon {
+      width: 64px; height: 64px;
+      border-radius: var(--radius-sm);
+      background: rgba(199,88,126,0.12);
+      border: 1px solid rgba(199,88,126,0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      color: var(--clr-rose);
+      flex-shrink: 0;
+    }
+
+    .cv-info h4 { font-family: var(--font-head); font-size: 1.1rem; margin-bottom: 0.3rem; }
+    .cv-info p  { font-size: 0.85rem; color: var(--clr-muted); margin-bottom: 0.75rem; }
+
+    @media (max-width: 900px) {
+      .skill-categories { grid-template-columns: 1fr; }
+      .cv-card { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor-follower" aria-hidden="true"></div>
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+  <div class="page-transition" aria-hidden="true"></div>
+
+  <!-- NAV — note: Skills replaces the standard nav as the 5th link -->
+  <nav aria-label="Main navigation">
+    <a href="../index.html" class="nav-logo">Hibba Saleem</a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="journal.html">Journal</a></li>
+      <li><a href="skills.html" aria-current="page">Skills</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <p class="page-hero-label">what I know</p>
+    <h1 class="page-hero-title">Skills & Tools</h1>
+  </div>
+
+  <main>
+
+    <!-- ── Radial skill overview ────────────────────────────────── -->
+    <section aria-labelledby="skills-heading" class="reveal" style="text-align:center;">
+      <span class="section-label">overview</span>
+      <h2 class="section-title" id="skills-heading">Core <span>Strengths</span></h2>
+      <div class="divider" style="margin: 0 auto var(--space-md);"></div>
+
+      <!-- SVG gradient definition (shared by all rings) -->
+      <svg width="0" height="0" aria-hidden="true">
+        <defs>
+          <linearGradient id="radialGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#f0a3bc;" />
+            <stop offset="100%" style="stop-color:#c7587e;" />
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <!-- Radial ring items — data-pct drives JS animation -->
+      <div class="radial-skills" role="list">
+        <div class="radial-item" role="listitem">
+          <div class="radial-ring">
+            <svg viewBox="0 0 80 80" width="90" height="90">
+              <circle class="bg-circle"       cx="40" cy="40" r="35" />
+              <circle class="progress-circle" cx="40" cy="40" r="35" data-pct="85" />
+            </svg>
+            <div class="radial-pct">85%</div>
+          </div>
+          <span class="radial-label">HTML & CSS</span>
+        </div>
+
+        <div class="radial-item" role="listitem">
+          <div class="radial-ring">
+            <svg viewBox="0 0 80 80" width="90" height="90">
+              <circle class="bg-circle"       cx="40" cy="40" r="35" />
+              <circle class="progress-circle" cx="40" cy="40" r="35" data-pct="70" />
+            </svg>
+            <div class="radial-pct">70%</div>
+          </div>
+          <span class="radial-label">JavaScript</span>
+        </div>
+
+        <div class="radial-item" role="listitem">
+          <div class="radial-ring">
+            <svg viewBox="0 0 80 80" width="90" height="90">
+              <circle class="bg-circle"       cx="40" cy="40" r="35" />
+              <circle class="progress-circle" cx="40" cy="40" r="35" data-pct="65" />
+            </svg>
+            <div class="radial-pct">65%</div>
+          </div>
+          <span class="radial-label">Python</span>
+        </div>
+
+        <div class="radial-item" role="listitem">
+          <div class="radial-ring">
+            <svg viewBox="0 0 80 80" width="90" height="90">
+              <circle class="bg-circle"       cx="40" cy="40" r="35" />
+              <circle class="progress-circle" cx="40" cy="40" r="35" data-pct="60" />
+            </svg>
+            <div class="radial-pct">60%</div>
+          </div>
+          <span class="radial-label">UI Design</span>
+        </div>
+
+        <div class="radial-item" role="listitem">
+          <div class="radial-ring">
+            <svg viewBox="0 0 80 80" width="90" height="90">
+              <circle class="bg-circle"       cx="40" cy="40" r="35" />
+              <circle class="progress-circle" cx="40" cy="40" r="35" data-pct="90" />
+            </svg>
+            <div class="radial-pct">90%</div>
+          </div>
+          <span class="radial-label">Writing</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Detailed skill bars by category ──────────────────────── -->
+    <section aria-labelledby="detail-skills-heading">
+      <div class="reveal">
+        <span class="section-label">breakdown</span>
+        <h2 class="section-title" id="detail-skills-heading">Skill <span>Details</span></h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="skill-categories reveal-stagger">
+
+        <!-- Category 1: Frontend -->
+        <div class="card skill-category-card">
+          <h3><i class="fa-solid fa-code"></i> Frontend Development</h3>
+          <div class="skill-list">
+            <div class="skill-item">
+              <div class="skill-header"><span>HTML5</span><span class="skill-pct">90%</span></div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" data-width="90"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-header"><span>CSS3 / Animations</span><span class="skill-pct">85%</span></div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" data-width="85"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-header"><span>JavaScript (ES6+)</span><span class="skill-pct">70%</span></div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" data-width="70"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-header"><span>Responsive Design</span><span class="skill-pct">80%</span></div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" data-width="80"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 2: Programming -->
+        <div class="card skill-category-card">
+          <h3><i class="fa-solid fa-terminal"></i> Programming</h3>
+          <div class="skill-list">
+            <div class="skill-item">
+              <div class="skill-header"><span>Python</span><span class="skill-pct">65%</span></div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" data-width="65"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-header"><span>Data Structures</span><span class="skill-pct">60%</span></div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" data-width="60"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-header"><span>Algorithms</span><span class="skill-pct">55%</span></div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" data-width="55"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-header"><span>Git & Version Control</span><span class="skill-pct">70%</span></div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" data-width="70"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 3: Design -->
+        <div class="card skill-category-card">
+          <h3><i class="fa-solid fa-palette"></i> Design & Visual</h3>
+          <div class="skill-list">
+            <div class="skill-item">
+              <div class="skill-header"><span>Figma</span><span class="skill-pct">65%</span></div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" data-width="65"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-header"><span>UI / UX Principles</span><span class="skill-pct">60%</span></div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" data-width="60"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-header"><span>Canva / Digital Design</span><span class="skill-pct">80%</span></div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" data-width="80"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-header"><span>Typography</span><span class="skill-pct">75%</span></div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" data-width="75"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category 4: Soft skills -->
+        <div class="card skill-category-card">
+          <h3><i class="fa-solid fa-star"></i> Soft Skills</h3>
+          <div class="skill-list">
+            <div class="skill-item">
+              <div class="skill-header"><span>Written Communication</span><span class="skill-pct">92%</span></div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" data-width="92"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-header"><span>Research & Analysis</span><span class="skill-pct">80%</span></div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" data-width="80"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-header"><span>Problem Solving</span><span class="skill-pct">78%</span></div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" data-width="78"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-header"><span>Self-Directed Learning</span><span class="skill-pct">88%</span></div>
+              <div class="progress-bar-wrap"><div class="progress-bar-fill" data-width="88"></div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── Tools & technologies ──────────────────────────────────── -->
+    <section aria-labelledby="tools-heading" class="reveal">
+      <span class="section-label">tools I use</span>
+      <h2 class="section-title" id="tools-heading">My <span>Toolkit</span></h2>
+      <div class="divider"></div>
+
+      <div class="tools-grid reveal-stagger">
+        <div class="tool-item"><i class="fa-brands fa-html5"></i><span>HTML5</span></div>
+        <div class="tool-item"><i class="fa-brands fa-css3-alt"></i><span>CSS3</span></div>
+        <div class="tool-item"><i class="fa-brands fa-js"></i><span>JavaScript</span></div>
+        <div class="tool-item"><i class="fa-brands fa-python"></i><span>Python</span></div>
+        <div class="tool-item"><i class="fa-brands fa-git-alt"></i><span>Git</span></div>
+        <div class="tool-item"><i class="fa-brands fa-github"></i><span>GitHub</span></div>
+        <div class="tool-item"><i class="fa-solid fa-pencil-ruler"></i><span>Figma</span></div>
+        <div class="tool-item"><i class="fa-brands fa-microsoft"></i><span>VS Code</span></div>
+        <div class="tool-item"><i class="fa-solid fa-note-sticky"></i><span>Notion</span></div>
+        <div class="tool-item"><i class="fa-brands fa-trello"></i><span>Trello</span></div>
+      </div>
+    </section>
+
+    <!-- ── CV download section ────────────────────────────────────── -->
+    <section aria-labelledby="cv-heading" class="reveal" style="max-width:700px;">
+      <span class="section-label">download</span>
+      <h2 class="section-title" id="cv-heading">My <span>CV / Résumé</span></h2>
+      <div class="divider"></div>
+
+      <!--
+        CV NOTE:
+        Add your actual CV PDF file to:  images/hibba-saleem-cv.pdf
+        Then update the href below to point to it.
+        The download attribute makes the browser download instead of navigate.
+      -->
+      <div class="card cv-card">
+        <div class="cv-icon"><i class="fa-solid fa-file-pdf"></i></div>
+        <div class="cv-info">
+          <h4>Hibba Saleem — Curriculum Vitae</h4>
+          <p>A one-page summary of my education, skills, projects, and experience.</p>
+          <a href="../images/hibba-saleem-cv.pdf" download class="btn btn-primary">
+            <i class="fa-solid fa-download"></i> Download CV
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-name">Hibba Saleem</div>
+    <ul class="footer-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="journal.html">Journal</a></li>
+      <li><a href="skills.html">Skills</a></li>
+    </ul>
+    <p class="footer-copy">© <span id="current-year"></span> Hibba Saleem · Made with 🌸 in the UAE</p>
+  </footer>
+
+  <!-- Audio -->
+  <audio id="bg-audio" loop preload="none">
+    <source src="../audio/Music.mp3" type="audio/mpeg" />
+  </audio>
+  <div class="audio-bar">
+    <button id="audio-btn" class="audio-btn" aria-label="Play music">♪</button>
+    <span class="audio-label">Music</span>
+    <div class="eq-bars paused" aria-hidden="true">
+      <div class="eq-bar"></div><div class="eq-bar"></div>
+      <div class="eq-bar"></div><div class="eq-bar"></div>
+    </div>
+  </div>
+
+  <script src="../js/main.js"></script>
+  <script>
+    /* ── Animate radial SVG rings on scroll ──────────────────────
+       Each .progress-circle has data-pct; we convert that to a
+       stroke-dashoffset value: full circle circumference = 2π×r
+       r = 35, so circumference ≈ 219.9 (we use 220 in CSS)
+    ──────────────────────────────────────────────────────────── */
+    const CIRCUMFERENCE = 2 * Math.PI * 35;  // ≈ 219.9
+
+    const ringObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const circle = entry.target;
+            const pct    = parseFloat(circle.getAttribute('data-pct')) || 0;
+            // offset = full - (pct/100 * full)
+            const offset = CIRCUMFERENCE * (1 - pct / 100);
+            circle.style.strokeDashoffset = offset;
+            ringObserver.unobserve(circle);
+          }
+        });
+      },
+      { threshold: 0.3 }
+    );
+
+    document.querySelectorAll('.progress-circle').forEach(el => {
+      ringObserver.observe(el);
+    });
+  </script>
+</body>
+</html>
